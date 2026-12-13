@@ -1,0 +1,194 @@
+{
+  "carter": {
+    "firstName": "Carter",
+    "lastName": "Poynter",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/carter_profile.webp"
+  },
+  "chase": {
+    "firstName": "Chase",
+    "lastName": "Noble",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/chase_profile.webp"
+  },
+  "brian": {
+    "firstName": "Brian",
+    "lastName": "Poynter",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/brian_profile.webp"
+  },
+  "matt": {
+    "firstName": "Matt",
+    "lastName": "Bode",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/matt_profile.webp"
+  },
+  "clover": {
+    "firstName": "Alexie",
+    "lastName": "Clover",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/clover_profile.webp"
+  },
+  "bob": {
+    "firstName": "Bob",
+    "lastName": "Comley",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/bob_profile.webp"
+  },
+  "kevin": {
+    "firstName": "Kevin",
+    "lastName": "Hernandez",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/kevin_profile.webp"
+  },
+  "patrick": {
+    "firstName": "Patrick",
+    "lastName": "McHale",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/patrick_profile.webp"
+  },
+  "rick": {
+    "firstName": "Rick",
+    "lastName": "Jeffries",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/rick_profile.webp"
+  },
+  "aleksey": {
+    "firstName": "Aleksey",
+    "lastName": "Kashubin",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/aleksey_profile.webp"
+  },
+  "jake": {
+    "firstName": "Jake",
+    "lastName": "Sikich",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/jake_profile.webp"
+  },
+  "ryan": {
+    "firstName": "Ryan",
+    "lastName": "Wooten",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/ryan_profile.webp"
+  },
+  "michael": {
+    "firstName": "Michael",
+    "lastName": "Apitz",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/michael_profile.webp"
+  },
+  "peter": {
+    "firstName": "Peter",
+    "lastName": "Shintar",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "conor": {
+    "firstName": "Conor",
+    "lastName": "Keilty",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "thomas": {
+    "firstName": "Thomas",
+    "lastName": "Lorimor",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "brendan": {
+    "firstName": "Brendan",
+    "lastName": "Wright",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "brady": {
+    "firstName": "Brady",
+    "lastName": "Jeffries",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "janelle": {
+    "firstName": "Janelle",
+    "lastName": "Junior",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater-girl.webp"
+  },
+  "fisher": {
+    "firstName": "Fisher",
+    "lastName": "Boccongelle",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "brody": {
+    "firstName": "Brody",
+    "lastName": "Beier",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "greyson": {
+    "firstName": "Greyson",
+    "lastName": "Beier",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "jeffbode": {
+    "firstName": "Jeff",
+    "lastName": "Bode",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "shanek": {
+    "firstName": "Shane",
+    "lastName": "Keilty",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "willett": {
+    "firstName": "Torrey",
+    "lastName": "Willett",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "spencerb": {
+    "firstName": "Spencer",
+    "lastName": "Beier",
+    "shoots": "Right",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "bent": {
+    "firstName": "Ben",
+    "lastName": "Totten",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "mathuet": {
+    "firstName": "Mathue",
+    "lastName": "Totten",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "benhedge": {
+    "firstName": "Ben",
+    "lastName": "Hedge",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  },
+  "sean": {
+    "firstName": "Sean",
+    "lastName": "Miller",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/sean_profile.webp"
+  },
+  "dominique": {
+    "firstName": "Dominique",
+    "lastName": "D'Amour",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater-girl.webp"
+  },
+  "gordie": {
+    "firstName": "Gordie",
+    "lastName": "Bullivant",
+    "shoots": "Left",
+    "photo": "https://storage.googleapis.com/avalanche-images/profiles/skater.webp"
+  }
+}

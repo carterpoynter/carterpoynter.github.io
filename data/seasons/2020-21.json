@@ -1,0 +1,8 @@
+{
+  "season": "2020-21",
+  "skaters": [
+    { "player": "carter", "number": 96, "position": "C", "gp": 14, "g": 5, "a": 13, "pim": 0 },
+    { "player": "chase", "number": 27, "position": "RW", "gp": 14, "g": 5, "a": 10, "pim": 12 }
+  ],
+  "goalies": []
+}

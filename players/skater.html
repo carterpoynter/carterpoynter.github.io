@@ -2,37 +2,25 @@
 <html lang="en_US">
 
 <head>
+	<meta charset="utf-8">
 	<link rel="stylesheet" href="../styles.css">
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&family=Sintony:wght@400;700&family=Titillium+Web:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="icon" type="image/x-icon" href="../images/bellingham_avalanche_icon.png">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
 </head>
 
-<!--Navigation bar-->
-<div id="nav-placeholder">
-
-</div>
-
-<script>
-$(function(){
-  $("#nav-placeholder").load("../navigation.html");
-});
-
-const table = document.querySelector('.full-tables');
-
-</script>
-<!--end of Navigation bar-->
-
 <body>
+	<!--Navigation bar (filled in by js/nav.js)-->
+	<div id="nav-placeholder"></div>
+
 	<div class="page">
 		<div class="full-player-photo-profile">
 			<div class="profile-name-container">
 				<img src="https://upload.wikimedia.org/wikipedia/en/4/45/Colorado_Avalanche_logo.svg" alt="Avalanche Logo" class="big-background-logo">
 				<section class="photo-name">
 					<div class="player-headshot">
-						<a href="https://bellinghamavs.com/roster?id=2025-26"><img src="https://upload.wikimedia.org/wikipedia/en/4/45/Colorado_Avalanche_logo.svg" alt="Avalanche Logo" class="profile-photo-team-logo"></a>
+						<a href="../roster.html"><img src="https://upload.wikimedia.org/wikipedia/en/4/45/Colorado_Avalanche_logo.svg" alt="Avalanche Logo" class="profile-photo-team-logo"></a>
 						<img src="https://storage.googleapis.com/avalanche-images/profiles/skater.webp" alt="Player Headshot" class="Headshot">
 					</div>
 					<div class="player-name">
@@ -104,117 +92,8 @@ const table = document.querySelector('.full-tables');
 	</section>
 	</div>
 
-<script>
-	// Get the player ID from the URL query parameter
-	const urlParams = new URLSearchParams(window.location.search);
-	const playerId = urlParams.get('id');
+<script type="module" src="../js/skater.js"></script>
 
-	// Load the JSON data for the selected player
-	fetch('../data.json')
-		.then(response => response.json())
-		.then(data => {
-			
-			const player = data.player.find(p => p.id === playerId);
-			if (!player) {
-				throw new Error('Invalid player ID: ' + playerId);
-			}
-
-			// Determine the most recent season for the selected player
-			const seasons = Object.keys(player.seasons);
-			const mostRecentSeason = seasons.reduce((a, b) => a > b ? a : b);
-
-			// Display player details
-			const playerImage = document.querySelector('.Headshot');
-			playerImage.src = player.profileURL;
-
-			const playerFullnameElems = document.querySelectorAll('.player-fullname');
-			playerFullnameElems.forEach(elem => {
-				elem.textContent = player.firstName + ' ' + player.lastName;
-			});
-			
-			const playerPositionElems = document.querySelectorAll('.player-position');
-			playerPositionElems.forEach(elem => {
-				elem.textContent = player.position;
-			});
-			
-			const playerFirstnameElems = document.querySelectorAll('.player-firstname');
-			playerFirstnameElems.forEach(elem => {
-				elem.textContent = player.firstName;
-			});
-
-			const playerLastnameElems = document.querySelectorAll('.player-lastname');
-			playerLastnameElems.forEach(elem => {
-				elem.textContent = player.lastName;
-			});
-
-			const playerShootsElems = document.querySelectorAll('.player-shoots');
-			playerShootsElems.forEach(elem => {
-				elem.textContent = player.shoots;
-			});
-
-			const playerNumberElems = document.querySelectorAll('.player-number');
-			playerNumberElems.forEach(elem => {
-				elem.textContent = '#' + player.number;
-			});
-
-			const seasonsTable = document.getElementById('player-seasons');
-			for (const season in player.seasons) {
-				const row = seasonsTable.insertRow();
-				row.insertCell().textContent = season;
-				row.insertCell().textContent = player.seasons[season].Team;
-				row.insertCell().textContent = player.seasons[season].GamesPlayed;
-				row.insertCell().textContent = player.seasons[season].Goals;
-				row.insertCell().textContent = player.seasons[season].Assists;
-				const points = player.seasons[season].Goals + player.seasons[season].Assists;
-				row.insertCell().textContent = points;
-				row.insertCell().textContent = player.seasons[season].Penalties;
-				row.cells[0].classList.add('bold-table-season');
-			}
-
-			// Display the most recent season's data
-			const currentSeasonStatsTableBody = document.getElementById('current-season-stats-body');
-			const mostRecentSeasonData = player.seasons[mostRecentSeason];
-			const mostRecentSeasonRow = currentSeasonStatsTableBody.insertRow();
-			mostRecentSeasonRow.insertCell().textContent = mostRecentSeason;
-			mostRecentSeasonRow.insertCell().textContent = mostRecentSeasonData.GamesPlayed;
-			mostRecentSeasonRow.insertCell().textContent = mostRecentSeasonData.Goals;
-			mostRecentSeasonRow.insertCell().textContent = mostRecentSeasonData.Assists;
-			const mostRecentSeasonPoints = mostRecentSeasonData.Goals + mostRecentSeasonData.Assists;
-			mostRecentSeasonRow.insertCell().textContent = mostRecentSeasonPoints;
-			mostRecentSeasonRow.insertCell().textContent = mostRecentSeasonData.Penalties;
-			mostRecentSeasonRow.cells[0].classList.add('bold-table-season');
-
-			
-			const careerRows = document.querySelectorAll('.career-row');
-			careerRows.forEach(careerRow => {
-				const row = careerRow.insertRow();
-				row.insertCell().textContent = 'Career';
-				if (careerRow.id !== 'career-row-noteam') {
-					row.insertCell().textContent = '-';
-				}
-				let careerGamesPlayed = 0;
-				let careerGoals = 0;
-				let careerAssists = 0;
-				let careerPoints = 0;
-				let careerPenalties = 0;
-				for (const season in player.seasons) {
-					const seasonData = player.seasons[season];
-					careerGamesPlayed += seasonData.GamesPlayed;
-					careerGoals += seasonData.Goals;
-					careerAssists += seasonData.Assists;
-					careerPoints += seasonData.Goals + seasonData.Assists;
-					careerPenalties += seasonData.Penalties;
-				}
-				row.insertCell().textContent = careerGamesPlayed;
-				row.insertCell().textContent = careerGoals;
-				row.insertCell().textContent = careerAssists;
-				row.insertCell().textContent = careerPoints;
-				row.insertCell().textContent = careerPenalties;
-				row.cells[0].classList.add('bold-table-season');
-			});
-		})
-		.catch(error => console.error(error));
-</script>
-
+	<script type="module" src="../js/nav.js"></script>
 </body>
 </html>

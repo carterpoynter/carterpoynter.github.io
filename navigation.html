@@ -1,29 +1,11 @@
-<!DOCTYPE html>
-<head>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&family=Sintony:wght@400;700&family=Titillium+Web:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-</head>
-<body>
+<!-- Shared navigation bar. js/nav.js loads this file into every page.
+     Links start with "/" so they work from any folder (including /players/). -->
 <div class="topnavfull">
     <div class="topnav" id="myTopnav">
-        <a href="https://bellinghamavs.com" style="padding:4px;"><img src="https://upload.wikimedia.org/wikipedia/en/4/45/Colorado_Avalanche_logo.svg" alt="Avalanche Logo" class="avalanche-logo" style="height:33px;"></a>
-        <a href="https://bellinghamavs.com/roster?id=2026-27">Roster</a>
-        <a href="https://bellinghamavs.com/gallery">Photo Gallery</a>
-        <a href="https://bellinghamavs.com/videos">Videos</a>
-        <a href="javascript:void(0);" class="icon" onclick="myFunction()">
-            <i class="fa fa-bars"></i>
-        </a>
+        <a href="/" style="padding:4px;"><img src="https://upload.wikimedia.org/wikipedia/en/4/45/Colorado_Avalanche_logo.svg" alt="Avalanche Logo" class="avalanche-logo" style="height:33px;"></a>
+        <a href="/roster.html">Roster</a>
+        <a href="/gallery.html">Photo Gallery</a>
+        <a href="/videos.html">Videos</a>
+        <a href="#" class="icon" aria-label="Menu"><i class="fa fa-bars"></i></a>
     </div>
 </div>
-
-<script>
-    function myFunction() {
-        var x = document.getElementById("myTopnav");
-        if (x.className === "topnav") {
-            x.className += " responsive";
-        } else {
-            x.className = "topnav";
-        }
-    }
-</script>
-
-</body>

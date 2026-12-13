@@ -8,23 +8,12 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="icon" type="image/x-icon" href="./images/bellingham_avalanche_icon.png">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
-	<script src="countdown.js"></script>
 </head>
 
-<!--Navigation bar-->
-<div id="nav-placeholder">
-
-</div>
-
-<script>
-$(function(){
-  $("#nav-placeholder").load("navigation.html");
-});
-</script>
-<!--end of Navigation bar-->
-
 <body>
+	<!--Navigation bar (filled in by js/nav.js)-->
+	<div id="nav-placeholder"></div>
+
 	<div class="page">
 		<section class="contents">
 			<section class="main-container">
@@ -39,21 +28,21 @@ $(function(){
 							</div>
 						</div>
 						<div class="left-subcontainer">
-							<a class="roster-link" href="https://bellinghamavs.com/roster?id=2026-27">
+							<a class="roster-link" href="roster.html?id=2026-27">
 								<div class="roster-button">
 									<h1>ROSTER</h1>
 								</div>
 							</a>
 						</div>
 						<div class="left-subcontainer">
-							<a class="gallery-link-homepage" href="https://bellinghamavs.com/gallery">
+							<a class="gallery-link-homepage" href="gallery.html">
 								<div class="gallery-button">
 									<h1>GALLERY</h1>
 								</div>
 							</a>
 						</div>
 						<div class="left-subcontainer">
-							<a class="roster-link" href="https://bellinghamavs.com/videos">
+							<a class="roster-link" href="videos.html">
 								<div class="roster-button">
 									<h1>VIDEOS</h1>
 								</div>
@@ -86,87 +75,8 @@ $(function(){
 		</section>
 	</div>
 
-	<script>
-	fetch('../data.json')
-		.then(response => response.json())
-		.then(data => {
-			// Find the most recent season
-			const seasons = data.player.flatMap(player => Object.keys(player.seasons));
-			const validSeasons = seasons.filter(season => season !== 'undefined');
-			const latestSeason = validSeasons.reduce((a, b) => a > b ? a : b);
-
-			// Filter players for the latest season
-			const playersInLatestSeason = data.player.filter(player => latestSeason in player.seasons && player.seasons[latestSeason]);
-
-			// Define an array of statistics to consider
-			const statistics = ['Goals', 'Assists', 'Penalties'];
-
-			// Add 'Points' to the statistics array
-			statistics.push('Points');
-
-			// Iterate over each statistic
-			statistics.forEach(statistic => {
-			// Sort players based on the current statistic
-			const sortedPlayers = playersInLatestSeason.sort((a, b) => {
-				if (statistic === 'Points') {
-				const pointsA = a.seasons[latestSeason].Goals + a.seasons[latestSeason].Assists;
-				const pointsB = b.seasons[latestSeason].Goals + b.seasons[latestSeason].Assists;
-				return pointsB - pointsA;
-				} else {
-				return b.seasons[latestSeason][statistic] - a.seasons[latestSeason][statistic];
-				}
-			});
-		
-		// Get the top 3 players for the current statistic
-		const top3Players = sortedPlayers.slice(0, 3);
-
-		console.log(`Top 3 ${statistic}:`, top3Players);
-
-		// Display top 3 players for the current statistic on the page
-		const statisticContainer = document.getElementById(`leaderboard_${statistic.toLowerCase()}`);
-
-				top3Players.forEach(player => {
-					const playerCard = document.createElement('div');
-					if (statistic === 'Points') {
-						const points = player.seasons[latestSeason].Goals + player.seasons[latestSeason].Assists;
-						playerCard.innerHTML = `
-						<div class="leaderboard_player">
-							<div class="leaderboard_avatar"><a href="https://bellinghamavs.com/players/skater?id=${player.id}"><img src="${player.profileURL}"></a></div>
-							<div class="leaderboard_entries_info">
-								<h1><a href="https://bellinghamavs.com/players/skater?id=${player.id}">${player.firstName} ${player.lastName}</a></h1>
-								<p>#${player.number} - ${player.position}</p>
-								<div class="leaderboard_entries_points"><h1>${points}</h1><p>${statistic.toUpperCase()}</p></div>
-							</div>
-						</div>
-						`;
-					} else if (statistic === 'Penalties') {
-						playerCard.innerHTML = `
-						<div class="leaderboard_player">
-							<div class="leaderboard_avatar"><a href="https://bellinghamavs.com/players/skater?id=${player.id}"><img src="${player.profileURL}"></a></div>
-							<div class="leaderboard_entries_info">
-								<h1><a href="https://bellinghamavs.com/players/skater?id=${player.id}">${player.firstName} ${player.lastName}</a></h1>
-								<p>#${player.number} - ${player.position}</p>
-								<div class="leaderboard_entries_points"><h1>${player.seasons[latestSeason][statistic]}</h1><p>PENALTY MINUTES</p></div>
-							</div>
-						</div>
-						`;
-					} else {
-						playerCard.innerHTML = `
-						<div class="leaderboard_player">
-							<div class="leaderboard_avatar"><a href="https://bellinghamavs.com/players/skater?id=${player.id}"><img src="${player.profileURL}"></a></div>
-							<div class="leaderboard_entries_info">
-								<h1><a href="https://bellinghamavs.com/players/skater?id=${player.id}">${player.firstName} ${player.lastName}</a></h1>
-								<p>#${player.number} - ${player.position}</p>
-								<div class="leaderboard_entries_points"><h1>${player.seasons[latestSeason][statistic]}</h1><p>${statistic.toUpperCase()}</p></div>
-							</div>
-						</div>
-						`;
-					}
-					statisticContainer.appendChild(playerCard);
-				});
-			});
-		})
-		.catch(error => console.error(error));
-	</script>
+	<script type="module" src="js/nav.js"></script>
+	<script type="module" src="js/countdown.js"></script>
+	<script type="module" src="js/home.js"></script>
 </body>
 </html>
