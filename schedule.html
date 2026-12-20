@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en_US">
+
+<head>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&family=Sintony&family=Titillium+Web:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+	<link rel="icon" type="image/x-icon" href="images/bellingham_avalanche_icon.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+<!--Navigation bar (filled in by js/nav.js)-->
+<div id="nav-placeholder"></div>
+
+<div class="page">
+<section class="contents">
+	<section class="main-container">
+	<section class="nonplayer-container">
+		<h1 class="stats-heading">SCHEDULE</h1>
+		<div class="schedule-legend">
+			<span class="legend-item"><span class="legend-swatch home"></span>Home</span>
+			<span class="legend-item"><span class="legend-swatch away"></span>Away</span>
+		</div>
+		<p id="schedule-progress" class="schedule-progress"></p>
+
+		<!-- Everything below is filled in by js/schedule.js -->
+		<div id="game-feature"></div>
+		<h1 id="upcoming-heading" class="roster-positions">Upcoming</h1>
+		<div id="upcoming-grid" class="schedule-grid"></div>
+		<h1 id="played-heading" class="roster-positions">Played</h1>
+		<div id="played-grid" class="schedule-grid"></div>
+	</section>
+	</section>
+</section>
+</div>
+
+<script type="module" src="js/nav.js"></script>
+<script type="module" src="js/schedule.js"></script>
+
+</body>
+</html>

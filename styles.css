@@ -676,3 +676,210 @@ table {
 		font-size: 24px;
 	}
 }
+
+/* Schedule page. Dark = home, light = away. A wide bubble for the next game,
+   then "Upcoming" and (faded) "Played" bubbles. */
+.schedule-legend {
+	display: flex;
+	justify-content: center;
+	gap: 28px;
+	margin-top: 8px;
+	font-family: 'Titillium Web', sans-serif;
+	font-size: 18px;
+	font-style: italic;
+	font-weight: 600;
+}
+.legend-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.legend-swatch {
+	width: 30px;
+	height: 18px;
+	box-sizing: border-box;
+	border: 2px solid #6F263D;
+	border-radius: 9px;
+}
+.legend-swatch.home {
+	background-color: #6F263D;
+}
+.legend-swatch.away {
+	background-color: #EBDCE1;
+}
+.schedule-progress {
+	margin: 14px 0 0;
+	text-align: center;
+	font-family: 'Sintony', sans-serif;
+	font-size: 16px;
+}
+
+/* Colors shared by the small bubbles and the wide one */
+.game-bubble,
+.game-feature {
+	position: relative;
+	box-sizing: border-box;
+	border: 3px solid #6F263D;
+	text-align: center;
+	font-family: 'Titillium Web', sans-serif;
+	font-style: italic;
+	line-height: 1.15;
+}
+.game-bubble.home,
+.game-feature.home {
+	background-color: #6F263D;
+	color: #FFFFFF;
+}
+.game-bubble.away,
+.game-feature.away {
+	background-color: #EBDCE1;
+	color: #4d1a2a;
+}
+.game-bubble.tbd,
+.game-feature.tbd {
+	background-color: #FFFFFF;
+	border-style: dashed;
+	color: #4d1a2a;
+}
+
+/* The wide next-game bubble */
+.game-feature {
+	margin-top: 40px;
+	padding: 40px 20px 30px;
+	border-radius: 44px;
+	box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px #993454;
+	overflow-wrap: anywhere;
+}
+.game-feature.complete {
+	padding: 36px 20px;
+	background-color: #4d1a2a;
+	border-color: #4d1a2a;
+	color: #FFFFFF;
+}
+.feature-weekday {
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: 3px;
+	opacity: 0.85;
+}
+.feature-date {
+	margin: 4px 0;
+	font-size: 64px;
+	font-weight: 700;
+}
+.feature-time {
+	font-size: 26px;
+	font-weight: 600;
+}
+.feature-opponent {
+	margin-top: 18px;
+	font-size: 40px;
+	font-weight: 700;
+}
+.feature-countdown {
+	display: inline-block;
+	margin-top: 22px;
+	padding: 6px 24px;
+	border-radius: 999px;
+	background-color: rgba(0, 0, 0, 0.2);
+	font-size: 30px;
+	font-weight: 600;
+}
+.game-feature.away .feature-countdown,
+.game-feature.tbd .feature-countdown {
+	background-color: rgba(111, 38, 61, 0.12);
+}
+.game-badge {
+	position: absolute;
+	top: -14px;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 3px 14px;
+	border-radius: 12px;
+	background-color: #111111;
+	color: #FFFFFF;
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: 1px;
+	white-space: nowrap;
+}
+
+/* Upcoming and Played: rows stretch to fill the width, but a bubble never gets
+   wider than 340px, so a few leftover games don't turn into giant slabs. */
+.schedule-grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 24px 16px;
+	margin-top: 20px;
+}
+.game-bubble {
+	flex: 1 1 210px;
+	max-width: 340px;
+	padding: 22px 16px;
+	border-radius: 32px;
+}
+.game-weekday {
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	opacity: 0.85;
+}
+.game-date {
+	margin: 4px 0;
+	font-size: 36px;
+	font-weight: 700;
+}
+.game-time {
+	font-size: 18px;
+	font-weight: 600;
+}
+.game-opponent {
+	margin-top: 14px;
+	font-size: 22px;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+.game-bubble.past {
+	opacity: 0.45;
+}
+.schedule-empty {
+	width: 100%;
+	text-align: center;
+	font-family: 'Sintony', sans-serif;
+}
+@media screen and (max-width: 769px) {
+	.game-feature {
+		margin-top: 36px;
+		padding: 34px 14px 24px;
+		border-radius: 34px;
+	}
+	.feature-weekday {
+		font-size: 16px;
+	}
+	.feature-date {
+		font-size: 44px;
+	}
+	.feature-time {
+		font-size: 20px;
+	}
+	.feature-opponent {
+		font-size: 28px;
+	}
+	.feature-countdown {
+		font-size: 22px;
+		padding: 5px 18px;
+	}
+	.game-bubble {
+		flex-basis: 140px;
+		padding: 18px 8px;
+		border-radius: 26px;
+	}
+	.game-date {
+		font-size: 28px;
+	}
+	.game-opponent {
+		font-size: 16px;
+	}
+}

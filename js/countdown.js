@@ -1,6 +1,7 @@
 // "Next game" countdown on the homepage. Games come from data/schedule.json.
 
 import { loadSchedule } from './data.js';
+import { formatTimeLeft } from './time.js';
 
 const infoBox = document.getElementById('event-info');
 
@@ -30,20 +31,21 @@ async function startCountdown() {
       return;
     }
 
-    const msLeft = next.time - Date.now();
-    const days = Math.floor(msLeft / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((msLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((msLeft % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((msLeft % (1000 * 60)) / 1000);
-
     const when = new Date(next.time);
     const weekday = when.toLocaleString('en-US', { weekday: 'long' });
+    // "@" for away games. Games without a home/away setting keep "vs".
+    const versus = next.home === false ? '@' : 'vs';
 
-    infoBox.innerHTML = `
-      <div class="countdown-text">${weekday}, ${when.toLocaleString('en-US', DATE_FORMAT)}<br>
-        vs ${next.opponent}<br>
-        ${days}d ${hours}h ${minutes}m ${seconds}s</div>
-    `;
+    const text = document.createElement('div');
+    text.className = 'countdown-text';
+    text.append(
+      `${weekday}, ${when.toLocaleString('en-US', DATE_FORMAT)}`,
+      document.createElement('br'),
+      `${versus} ${next.opponent}`,
+      document.createElement('br'),
+      formatTimeLeft(next.time - Date.now()),
+    );
+    infoBox.replaceChildren(text);
   }
 
   const timer = setInterval(update, 1000);
